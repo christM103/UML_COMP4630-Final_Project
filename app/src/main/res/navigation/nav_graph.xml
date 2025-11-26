@@ -18,5 +18,24 @@
         android:id="@+id/wordDetailFragment"
         android:name="com.mobileapp.defineit.WordDetailFragment"
         android:label="fragment_word_detail"
-        tools:layout="@layout/fragment_word_detail" />
+        tools:layout="@layout/fragment_word_detail" >
+        <action
+            android:id="@+id/action_wordDetailFragment_self"
+            app:destination="@id/wordDetailFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/bookmarkFragment"
+        android:name="com.mobileapp.defineit.BookmarkFragment"
+        android:label="fragment_bookmark"
+        tools:layout="@layout/fragment_bookmark" />
+    <fragment
+        android:id="@+id/searchHistFragment"
+        android:name="com.mobileapp.defineit.SearchHistFragment"
+        android:label="fragment_search_hist"
+        tools:layout="@layout/fragment_search_hist" />
+    <fragment
+        android:id="@+id/helpFragment"
+        android:name="com.mobileapp.defineit.HelpFragment"
+        android:label="fragment_help"
+        tools:layout="@layout/fragment_help" />
 </navigation>

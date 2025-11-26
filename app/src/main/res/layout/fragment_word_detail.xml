@@ -1,14 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".WordDetailFragment">
+    xmlns:andorid="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <EditText
+        android:id="@+id/searchBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="@string/searchBarPrompt"
+        android:inputType="text"
+        android:scaleX="1.5"
+        android:scaleY="1.5"
+        android:layout_gravity="center"
+        />
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/frameLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".WordDetailFragment" >
 
-    <!-- TODO: Update blank fragment layout -->
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:id="@+id/wordWord"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="70dp"
+        android:layout_marginTop="76dp"
+        android:scaleX="1.5"
+        android:scaleY="1.5"
+        android:text="@string/wordWordPlaceholder"
+        andorid:layout_constraintStart_toStartOf="parent"
+        andorid:layout_constraintTop_toTopOf="parent" />
 
-</FrameLayout>
+    <TextView
+        android:id="@+id/wordExamplePrompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="128dp"
+        android:scaleX="1.25"
+        android:scaleY="1.25"
+        android:text="@string/wordExamplePromptText"
+        andorid:layout_constraintStart_toStartOf="@+id/wordSpeechPrompt"
+        andorid:layout_constraintTop_toBottomOf="@+id/wordDefinitionPrompt" />
+
+    <TextView
+        android:id="@+id/wordOriginPrompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="8dp"
+        android:scaleX="1.25"
+        android:scaleY="1.25"
+        android:text="@string/wordOriginPromptText"
+        andorid:layout_constraintStart_toStartOf="@+id/wordSpeechPrompt"
+        andorid:layout_constraintTop_toBottomOf="@+id/wordSpeechPrompt" />
+
+    <TextView
+        android:id="@+id/wordDefinitionPrompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-4dp"
+        android:layout_marginTop="20dp"
+        android:scaleX="1.25"
+        android:scaleY="1.25"
+        android:text="@string/wordDefinitionPromptText"
+        andorid:layout_constraintStart_toStartOf="@+id/wordSpeechPrompt"
+        andorid:layout_constraintTop_toBottomOf="@+id/wordOriginPrompt" />
+
+    <TextView
+        android:id="@+id/wordSpeechPrompt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="44dp"
+        android:layout_marginTop="52dp"
+        android:scaleX="1.25"
+        android:scaleY="1.25"
+        android:text="@string/wordSpeechPromptText"
+        andorid:layout_constraintStart_toStartOf="parent"
+        andorid:layout_constraintTop_toBottomOf="@+id/wordWord" />
+
+    <TextView
+        android:id="@+id/wordSpeech"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="64dp"
+        android:scaleX="1.25"
+        android:scaleY="1.25"
+        andorid:layout_constraintStart_toEndOf="@+id/wordSpeechPrompt"
+        andorid:layout_constraintTop_toTopOf="@+id/wordSpeechPrompt" />
+
+    <TextView
+        android:id="@+id/wordOrigin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:scaleX="1.25"
+        android:scaleY="1.25"
+        andorid:layout_constraintStart_toStartOf="@+id/wordSpeech"
+        andorid:layout_constraintTop_toTopOf="@+id/wordOriginPrompt" />
+
+    <TextView
+        android:id="@+id/wordDefinition"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="28dp"
+        andorid:layout_constraintStart_toStartOf="@+id/wordDefinitionPrompt"
+        andorid:layout_constraintTop_toTopOf="@+id/wordDefinitionPrompt" />
+
+    <TextView
+        android:id="@+id/wordExample"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        andorid:layout_constraintStart_toStartOf="@+id/wordDefinition"
+        andorid:layout_constraintTop_toTopOf="@+id/wordExamplePrompt" />
+
+    <ImageButton
+        android:id="@+id/imageButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        andorid:layout_constraintEnd_toEndOf="parent"
+        andorid:layout_constraintTop_toTopOf="parent"
+        andorid:srcCompat="@drawable/icon_bookmark" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

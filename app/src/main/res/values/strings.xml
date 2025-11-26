@@ -2,4 +2,16 @@
     <string name="app_name">DefineIt</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="searchBarPrompt">Type your word here…</string>
+    <string name="wordSpeechPromptText">Part of Speech:</string>
+    <string name="wordWordPlaceholder">Word</string>
+    <string name="wordOriginPromptText">Country of Origin:</string>
+    <string name="wordDefinitionPromptText">Definition:</string>
+    <string name="wordExamplePromptText">Sentence Example:</string>
+    <string name="bookmarksFragString">Bookmarks</string>
+    <string name="historyFragString">History</string>
+    <string name="bookFragText">Bookmarked Words</string>
+    <string name="menuPrompt">Settings</string>
+    <string name="helpMenuString">Help</string>
+    <string name="searchHistStringPrompt">Previously Searched Words</string>
 </resources>
