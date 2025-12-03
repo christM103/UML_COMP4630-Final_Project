@@ -1,14 +1,30 @@
 package com.mobileapp.defineit;
 
+import androidx.annotation.NonNull;
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "bookmarked_words")
 public class Word {
+    @PrimaryKey
+    @NonNull
+    @ColumnInfo(name = "word")
     private String word;
+
+    @ColumnInfo(name = "definition")
     private String definition;
+
+    @ColumnInfo(name = "example")
     private String example;
+
+    @ColumnInfo(name = "part_of_speech")
     private String partOfSpeech;
+
+    @ColumnInfo(name = "origin")
     private String origin;
 
-
-    public Word(String word, String definition, String example, String partOfSpeech, String origin) {
+    public Word(@NonNull String word, String definition, String example, String partOfSpeech, String origin) {
         this.word = word;
         this.definition = definition;
         this.example = example;
@@ -16,23 +32,44 @@ public class Word {
         this.origin = origin;
     }
 
-    public String word() {
+    @NonNull
+    public String getWord() {
         return word;
     }
 
-    public String definition() {
+    public void setWord(@NonNull String word) {
+        this.word = word;
+    }
+
+    public String getDefinition() {
         return definition;
     }
 
-    public String example() {
+    public void setDefinition(String definition) {
+        this.definition = definition;
+    }
+
+    public String getExample() {
         return example;
     }
 
-    public String partOfSpeech() {
+    public void setExample(String example) {
+        this.example = example;
+    }
+
+    public String getPartOfSpeech() {
         return partOfSpeech;
     }
 
-    public String origin() {
+    public void setPartOfSpeech(String partOfSpeech) {
+        this.partOfSpeech = partOfSpeech;
+    }
+
+    public String getOrigin() {
         return origin;
+    }
+
+    public void setOrigin(String origin) {
+        this.origin = origin;
     }
 }
