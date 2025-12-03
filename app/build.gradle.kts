@@ -5,9 +5,7 @@ plugins {
 
 android {
     namespace = "com.mobileapp.defineit"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.mobileapp.defineit"
