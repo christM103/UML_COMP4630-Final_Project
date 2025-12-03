@@ -20,9 +20,9 @@ public class RetrofitInstance {
         return retrofit;
     }
 
-    public static DictionaryApiService getDictionaryApiService() {
-        return getRetrofitInstance().create(DictionaryApiService.class);
-    }
+    //public static DictionaryApiService getDictionaryApiService() {
+        //return getRetrofitInstance().create(DictionaryApiService.class);
+   //}
 
 
 }
