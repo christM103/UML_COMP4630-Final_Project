@@ -8,7 +8,7 @@ import retrofit2.http.Path;
 
 public interface DictionaryApiService {
 
-    @GET("{word}")
-    Call<List<Word>> getWord(@Path("word") String word);
+    @GET("en/{word}")
+    Call<List<WordResult>> getWord(@Path("word") String word);
 
 }

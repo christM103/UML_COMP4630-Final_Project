@@ -6,11 +6,11 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class RetrofitInstance {
     private static Retrofit retrofit;
 
-    private static final String BASE_URL = "https://api.dictionaryapi.dev/api/v2/entries/en";
+    private static final String BASE_URL = "https://api.dictionaryapi.dev/api/v2/entries/";
 
     public RetrofitInstance() {}
 
-    public static Retrofit getRetrofitInstSance() {
+    public static Retrofit getRetrofitInstance() {
         if (retrofit == null) {
             retrofit = new Retrofit.Builder()
                     .baseUrl(BASE_URL)
@@ -20,9 +20,9 @@ public class RetrofitInstance {
         return retrofit;
     }
 
-    //public static DictionaryApiService getDictionaryApiService() {
-        //return getRetrofitInstance().create(DictionaryApiService.class);
-   //}
+    public static DictionaryApiService getDictionaryApiService() {
+        return getRetrofitInstance().create(DictionaryApiService.class);
+   }
 
 
 }
