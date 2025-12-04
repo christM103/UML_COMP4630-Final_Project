@@ -3,7 +3,7 @@ package com.mobileapp.defineit;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
-
+import androidx.navigation.Navigation;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,13 +13,24 @@ import com.mobileapp.defineit.databinding.FragmentSearchBarBinding;
 public class SearchBarFragment extends Fragment {
     FragmentSearchBarBinding binding;
 
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         binding = FragmentSearchBarBinding.inflate(inflater, container, false);
 
-        // Inflate the layout for this fragment
+        binding.searchButton.setOnClickListener(v -> {
+            String inputWord = binding.searchBar.getText().toString().trim();
+
+            if (!inputWord.isEmpty()) {
+                Bundle bundle = new Bundle();
+                bundle.putString("word", inputWord);
+
+                Navigation.findNavController(v).navigate(R.id.action_searchBarFragment_to_wordDetailFragment, bundle);
+            } else {
+                binding.searchBar.setError("Please enter a word");
+            }
+        });
+
         return binding.getRoot();
     }
 

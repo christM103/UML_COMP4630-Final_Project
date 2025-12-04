@@ -22,6 +22,9 @@
         <action
             android:id="@+id/action_wordDetailFragment_self"
             app:destination="@id/wordDetailFragment" />
+        <argument
+            android:name="word"
+            app:argType="string" />
     </fragment>
     <fragment
         android:id="@+id/bookmarkFragment"
