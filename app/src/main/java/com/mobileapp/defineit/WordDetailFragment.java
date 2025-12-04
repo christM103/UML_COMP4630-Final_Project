@@ -8,7 +8,6 @@ import androidx.lifecycle.ViewModelProvider;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import com.mobileapp.defineit.databinding.FragmentWordDetailBinding;
 
@@ -60,19 +59,39 @@ public class WordDetailFragment extends Fragment {
     private void displayWordData(WordResult result) {
         if (result != null && result.getMeanings() != null && result.getMeanings().length > 0) {
             // Display the first definition from the first meaning
-            String definition = result.getMeanings()[0].getDefinitions()[0].getDefinition();
-            String phonetic = result.getPhonetics()[0].getText();
-            List<String> synonyms = result.getMeanings()[0].getDefinitions()[0].getSynonyms();
-            List<String> antonyms = result.getMeanings()[0].getDefinitions()[0].getAntonyms();
+            String phonetic = findPhoneticText(result.getPhonetics());
+            StringBuilder definition = new StringBuilder();
+            StringBuilder synonyms = new StringBuilder();
+            StringBuilder antonyms = new StringBuilder();
+
+            int defintionCount = 1;
+            for (Meaning meaning : result.getMeanings()) {
+                if (meaning.getDefinitions() != null) {
+                    for (Definition d : meaning.getDefinitions()) {
+                        definition.append(defintionCount)
+                                .append(". ")
+                                .append(d.getDefinition())
+                                .append("\n\n");
+                        defintionCount++;
+
+                        for (String s : meaning.getSynonyms()) {
+                            synonyms.append("- ").append(s).append("\n");
+                        }
+
+                        for (String a : meaning.getAntonyms()) {
+                            antonyms.append("- ").append(a).append("\n");
+                        }
+                    }
+                }
+            }
 
             // Display the data
             displayPhonetic(phonetic);
-            displayDefintion(definition);
-            displaySynonyms(synonyms);
-            displayAntonyms(antonyms);
+            displayDefintion(definition.toString());
+            displaySynonyms(synonyms.toString());
+            displayAntonyms(antonyms.toString());
         }
     }
-
 
     private void displayDefintion(String definition) {
         if (definition != null) {
@@ -90,30 +109,32 @@ public class WordDetailFragment extends Fragment {
         }
     }
 
-    private void displaySynonyms(List<String> synonyms) {
+    private void displaySynonyms(String synonyms) {
         if (synonyms != null && !synonyms.isEmpty()) {
-            StringBuilder sb = new StringBuilder();
-            for (String synonym : synonyms) {
-                sb.append(synonym).append("\n");
-            }
-            binding.synonymsText.setText(sb.toString());
+            binding.synonymsText.setText(synonyms.toString());
         } else {
             binding.synonymsText.setText("No synonyms found.");
         }
     }
 
-    private void displayAntonyms(List<String> antonyms) {
+    private void displayAntonyms(String antonyms) {
         if (antonyms != null && !antonyms.isEmpty()) {
-            StringBuilder sb = new StringBuilder();
-            for (String antonym : antonyms) {
-                sb.append(antonyms).append("\n");
-            }
-            binding.antonymsText.setText(sb.toString());
+            binding.antonymsText.setText(antonyms.toString());
         } else {
             binding.antonymsText.setText("No antonyms found.");
         }
     }
 
+    private String findPhoneticText(Phonetic[] phonetics) {
+        if (phonetics == null) return null;
+
+        for (Phonetic p : phonetics) {
+            if (p.getText() != null && !p.getText().isEmpty()) {
+                return p.getText(); // Return the first one that has text
+            }
+        }
+        return null; // None found
+    }
 
 
     @Override
