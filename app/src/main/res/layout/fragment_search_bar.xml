@@ -32,7 +32,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:hint="@string/searchBarPrompt"
+                android:hint="@string/search_prompt"
                 android:inputType="text"
                 android:padding="12dp"
                 android:textSize="16sp"

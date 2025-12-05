@@ -1,26 +1,30 @@
 <resources>
     <string name="app_name">DefineIt</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="searchBarPrompt">Type your word here…</string>
-    <string name="wordSpeechPromptText">Part of Speech:</string>
+    <!--  menu Strings  -->
+    <string name="search_menu">Search</string>
+    <string name="bookmarks_menu">Bookmarks"</string>
+    <string name="history_menu">History</string>
+    <string name="settings_menu">Settings</string>
+    <string name="help_menu">Help</string>
+
+    <!--  Search Bar Strings  -->
+    <string name="search_prompt">Type your word here…</string>
 
     <!--  Word Detail Screen Strings  -->
-    <string name="wordText">Word</string>
-    <string name="phoneticSpelling">Phonetic Spelling:</string>
-    <string name="definitionPromptText">Definition:</string>
-    <string name="definitionText">Loading definition…</string>
-    <string name="synonymsPromptText">Synonyms:</string>
-    <string name="antonymsPromptText">Antonyms:</string>
+    <string name="word_text">Word</string>
+    <string name="phonetic_spelling">Phonetic Spelling:</string>
+    <string name="definition_prompt_text">Definition:</string>
+    <string name="definition_text">Loading definition…</string>
+    <string name="synonyms_prompt_text">Synonyms:</string>
+    <string name="antonyms_prompt_text">Antonyms:</string>
+    <string name="part_of_speech_prompt">Part of Speech:</string>
+    <string name="sentence_example_prompt">Word Example:</string>
 
-
-    <string name="wordExamplePromptText">Sentence Example:</string>
-    <string name="bookmarksFragString">Bookmarks</string>
-    <string name="historyFragString">History</string>
-    <string name="bookFragText">Bookmarked Words</string>
-    <string name="menuPrompt">Settings</string>
-    <string name="helpMenuString">Help</string>
+    <!--  Search History Strings  -->
     <string name="searchHistStringPrompt">Previously Searched Words</string>
+
+
+    <!--  Navigation Drawer Strings  -->
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
 </resources>

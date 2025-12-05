@@ -5,18 +5,26 @@
         <item
             android:id="@+id/searchBarFragment"
             android:icon="@android:drawable/ic_menu_search"
-            android:title="Home" />
+            android:title="@string/search_menu" />
+
         <item
             android:id="@+id/bookmarkFragment"
             android:icon="@android:drawable/star_on"
-            android:title="@string/bookmarksFragString" />
+            android:title="@string/bookmarks_menu" />
+
         <item
             android:id="@+id/searchHistFragment"
             android:icon="@android:drawable/ic_menu_recent_history"
-            android:title="@string/historyFragString" />
+            android:title="@string/history_menu" />
+
+        <item
+            android:id="@id/settingsFragment"
+            android:icon="@android:drawable/ic_menu_preferences"
+            android:title="@string/settings_menu" />
+
         <item
             android:id="@+id/helpFragment"
             android:icon="@android:drawable/ic_menu_help"
-            android:title="@string/helpMenuString" />
+            android:title="@string/help_menu" />
     </group>
 </menu>
