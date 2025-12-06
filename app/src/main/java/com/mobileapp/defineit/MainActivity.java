@@ -6,6 +6,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
+import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -13,6 +14,7 @@ import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.NavigationUI;
 
+import com.google.android.material.navigation.NavigationView;
 import com.mobileapp.defineit.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
@@ -46,6 +48,15 @@ public class MainActivity extends AppCompatActivity {
 
             // Connect NavigationView with NavController
             NavigationUI.setupWithNavController(binding.navView, navController);
+
+            // listener to close drawer when search icon is clicked
+            binding.navView.setNavigationItemSelectedListener(item -> {
+                boolean handled = NavigationUI.onNavDestinationSelected(item, navController);
+                if (handled) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                }
+                return handled;
+            });
         });
 
         // Set up ActionBarDrawerToggle for hamburger icon and swipe gesture
