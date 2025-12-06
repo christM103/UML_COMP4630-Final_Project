@@ -22,6 +22,7 @@ import java.util.List;
 public class WordDetailFragment extends Fragment {
     FragmentWordDetailBinding binding;
     DictionaryViewModel viewModel;
+    BookmarkViewModel bookmarkViewModel;
     private MediaPlayer mp;
     private String audioUrl = null;
     private boolean isBookmarked = false;
@@ -40,8 +41,9 @@ public class WordDetailFragment extends Fragment {
                              Bundle savedInstanceState) {
         binding = FragmentWordDetailBinding.inflate(inflater, container, false);
 
-        // Initialize the ViewModel (scoped to Activity so it survives fragment recreation)
+        // Initialize the ViewModels (scoped to Activity so they survive fragment recreation)
         viewModel = new ViewModelProvider(requireActivity()).get(DictionaryViewModel.class);
+        bookmarkViewModel = new ViewModelProvider(requireActivity()).get(BookmarkViewModel.class);
 
         // Get the word from the arguments and search only if ViewModel doesn't have a result
         if (getArguments() != null && viewModel.getWordResult().getValue() == null) {
@@ -62,6 +64,9 @@ public class WordDetailFragment extends Fragment {
                 binding.searchEditText.setText("");
                 binding.searchEditText.setError(null);
                 hideKeyboard();
+
+                // Check if this word is bookmarked
+                checkBookmarkStatus(word);
             } else {
                 binding.searchEditText.setError("Word not found");
             }
@@ -92,13 +97,41 @@ public class WordDetailFragment extends Fragment {
     // Toggle the bookmark state
     private void toggleBookmark() {
         if (!isBookmarked) {
+            // Add bookmark to database
+            Word bookmarkWord = new Word(
+                word,
+                definition != null ? definition.toString() : "",
+                null,  // example
+                null,  // partOfSpeech
+                null   // origin
+            );
+            bookmarkViewModel.insert(bookmarkWord);
+
             binding.bookmarkButton.setImageResource(R.drawable.star_on);
             isBookmarked = true;
             Toast.makeText(getContext(), "Word bookmarked", Toast.LENGTH_SHORT).show();
         } else {
+            // Remove bookmark from database
+            bookmarkViewModel.deleteByWord(word);
+
             binding.bookmarkButton.setImageResource(R.drawable.star_off);
             isBookmarked = false;
+            Toast.makeText(getContext(), "Bookmark removed", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    // Check if the current word is bookmarked
+    private void checkBookmarkStatus(String word) {
+        if (word == null) return;
+
+        bookmarkViewModel.getWord(word).observe(getViewLifecycleOwner(), bookmarkedWord -> {
+            isBookmarked = (bookmarkedWord != null);
+            if (isBookmarked) {
+                binding.bookmarkButton.setImageResource(R.drawable.star_on);
+            } else {
+                binding.bookmarkButton.setImageResource(R.drawable.star_off);
+            }
+        });
     }
 
     // Hide the keyboard

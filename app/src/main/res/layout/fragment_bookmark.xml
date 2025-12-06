@@ -21,19 +21,15 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.056" />
 
-    <ScrollView
-        android:layout_width="403dp"
-        android:layout_height="517dp"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/bookmarks_recycler_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/bookmarkedWordsPrompt">
-
-        <include layout="@layout/bookmark_item"
-            android:id="@+id/header_top"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-    </ScrollView>
+        app:layout_constraintTop_toBottomOf="@+id/bookmarkedWordsPrompt"
+        tools:listitem="@layout/bookmark_item" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
