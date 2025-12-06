@@ -52,9 +52,7 @@ public class MainActivity extends AppCompatActivity {
             // listener to close drawer when search icon is clicked
             binding.navView.setNavigationItemSelectedListener(item -> {
                 boolean handled = NavigationUI.onNavDestinationSelected(item, navController);
-                if (handled) {
-                    drawerLayout.closeDrawer(GravityCompat.START);
-                }
+                drawerLayout.closeDrawer(GravityCompat.START);
                 return handled;
             });
         });
