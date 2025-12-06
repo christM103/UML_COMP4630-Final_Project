@@ -153,11 +153,16 @@
                 android:textSize="18sp"
                 android:layout_marginBottom="8dp"/>
 
-            <TextView
-                android:id="@+id/synonyms_text"
+            <ScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="" />
+                android:scrollbars="vertical">
+                <TextView
+                    android:id="@+id/synonyms_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="" />
+            </ScrollView>
         </LinearLayout>
 
         <LinearLayout
@@ -178,11 +183,16 @@
                 android:textSize="18sp"
                 android:layout_marginBottom="8dp"/>
 
-            <TextView
-                android:id="@+id/antonyms_text"
+            <ScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text=""/>
+                android:scrollbars="vertical">
+                <TextView
+                    android:id="@+id/antonyms_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""/>
+            </ScrollView>
         </LinearLayout>
     </LinearLayout>
 

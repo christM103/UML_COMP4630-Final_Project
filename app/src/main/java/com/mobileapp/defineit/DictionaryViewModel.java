@@ -26,12 +26,15 @@ public class DictionaryViewModel extends ViewModel {
             public void onResponse(Call<List<WordResult>> call, Response<List<WordResult>> response) {
                 if (response.isSuccessful() && response.body() != null && !response.body().isEmpty()) {
                     searchResult.setValue(response.body().get(0));
+                } else {
+                    searchResult.setValue(null);
                 }
             }
 
             @Override
             public void onFailure(Call<List<WordResult>> call, Throwable t) {
                 System.out.println("Error:" + t.getMessage());
+                searchResult.setValue(null);
             }
         });
     }

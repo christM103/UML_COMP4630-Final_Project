@@ -1,5 +1,6 @@
 package com.mobileapp.defineit;
 
+import android.app.Activity;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 
@@ -9,6 +10,7 @@ import androidx.lifecycle.ViewModelProvider;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
 
 import com.google.android.material.snackbar.Snackbar;
@@ -20,10 +22,16 @@ import java.util.List;
 public class WordDetailFragment extends Fragment {
     FragmentWordDetailBinding binding;
     DictionaryViewModel viewModel;
-
     private MediaPlayer mp;
     private String audioUrl = null;
     private boolean isBookmarked = false;
+
+
+    String word;
+    String phonetic;
+    StringBuilder definition;
+    StringBuilder synonyms;
+    StringBuilder antonyms;
 
 
 
@@ -43,60 +51,101 @@ public class WordDetailFragment extends Fragment {
             }
         }
 
+        // Observe the result from the ViewModel
+        viewModel.getWordResult().observe(getViewLifecycleOwner(), result -> {
+            if (result != null) {
+                updateWordData(result);
+                updateUI();
+
+                audioUrl = findPhoneticAudio(result.getPhonetics());
+
+                binding.searchEditText.setText("");
+                binding.searchEditText.setError(null);
+                hideKeyboard();
+            } else {
+                binding.searchEditText.setError("Word not found");
+            }
+        });
+
         // Search for the word when the search button is clicked
         binding.searchButton.setOnClickListener(v -> {
+            // Get the word from the search box
             String inputWord = binding.searchEditText.getText().toString().trim();
 
+            // Search for the word
             if (!inputWord.isEmpty()) {
                 viewModel.searchWord(inputWord);
-                binding.searchEditText.setText("");
-
             } else {
                 binding.searchEditText.setError("Please enter a word");
             }
-
-            // Clear the search box
         });
 
         // Play audio when the button is clicked
-        binding.audioButton.setOnClickListener(v -> {
-            playAudio();
-        });
+        binding.audioButton.setOnClickListener(v -> playAudio());
 
-        binding.bookmarkButton.setOnClickListener(v-> {
-            if (!isBookmarked) {
-                binding.bookmarkButton.setImageResource(R.drawable.star_on);
-                isBookmarked = true;
-            } else {
-                binding.bookmarkButton.setImageResource(R.drawable.star_off);
-                isBookmarked = false;
-            }
-            // This is where the word gets bookmarked
-        });
-
-        viewModel.getWordResult().observe(getViewLifecycleOwner(), result -> {
-            if (result == null) {
-                displayWordData(null);
-            }
-            displayWordData(result);
-            audioUrl = findPhoneticAudio(result.getPhonetics());
-        });
+        // Bookmark the word when the button is clicked
+        binding.bookmarkButton.setOnClickListener(v-> toggleBookmark());
 
         return binding.getRoot();
     }
 
-    private void displayWordData(WordResult result) {
-        if (result != null && result.getMeanings() != null && result.getMeanings().length > 0) {
-            // Display the first definition from the first meaning
-            String word = result.getWord();
-            String phonetic = findPhoneticText(result.getPhonetics());
-            StringBuilder definition = new StringBuilder();
-            StringBuilder synonyms = new StringBuilder();
-            StringBuilder antonyms = new StringBuilder();
+    // Toggle the bookmark state
+    private void toggleBookmark() {
+        if (!isBookmarked) {
+            binding.bookmarkButton.setImageResource(R.drawable.star_on);
+            isBookmarked = true;
+            Toast.makeText(getContext(), "Word bookmarked", Toast.LENGTH_SHORT).show();
+        } else {
+            binding.bookmarkButton.setImageResource(R.drawable.star_off);
+            isBookmarked = false;
+        }
+    }
+
+    // Hide the keyboard
+    private void hideKeyboard() {
+        View view = getActivity().getCurrentFocus();
+        if (view != null) {
+            InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Activity.INPUT_METHOD_SERVICE);
+            imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+        }
+
+    }
+
+    // update the word data
+    private void updateWordData(WordResult result) {
+        if (result != null && result.getMeanings() != null) {
+            word = result.getWord();
+            phonetic = findPhoneticText(result.getPhonetics());
+
+            definition = new StringBuilder();
+            synonyms = new StringBuilder();
+            antonyms = new StringBuilder();
+
+            // 1. Create Sets to hold unique words (LinkedHashSet keeps them in order)
+            java.util.Set<String> uniqueSynonyms = new java.util.LinkedHashSet<>();
+            java.util.Set<String> uniqueAntonyms = new java.util.LinkedHashSet<>();
 
             int defintionCount = 1;
+
             for (Meaning meaning : result.getMeanings()) {
+
+                // Get synonyms
+                if (meaning.getSynonyms() != null) {
+                    uniqueSynonyms.addAll(meaning.getSynonyms());
+                }
+
+                // Get antonyms
+                if (meaning.getAntonyms() != null) {
+                    uniqueAntonyms.addAll(meaning.getAntonyms());
+                }
+
+                // Get part of speech
                 if (meaning.getDefinitions() != null) {
+                    if (meaning.getPartOfSpeech() != null) {
+                        definition.append("\n").append(meaning.getPartOfSpeech().toUpperCase()).append("\n");
+                    }
+
+                    // Get definitions
                     for (Definition d : meaning.getDefinitions()) {
                         definition.append(defintionCount)
                                 .append(". ")
@@ -104,26 +153,40 @@ public class WordDetailFragment extends Fragment {
                                 .append("\n\n");
                         defintionCount++;
 
-                        for (String s : meaning.getSynonyms()) {
-                            synonyms.append("- ").append(s).append("\n");
+                        // Get synonyms
+                        if (d.getSynonyms() != null) {
+                            uniqueSynonyms.addAll(d.getSynonyms());
                         }
 
-                        for (String a : meaning.getAntonyms()) {
-                            antonyms.append("- ").append(a).append("\n");
+                        // Get antonyms
+                        if (d.getAntonyms() != null) {
+                            uniqueAntonyms.addAll(d.getAntonyms());
                         }
                     }
                 }
             }
 
-            // Display the data
-            displayWord(word);
-            displayPhonetic(phonetic);
-            displayDefintion(definition.toString());
-            displaySynonyms(synonyms.toString());
-            displayAntonyms(antonyms.toString());
+            // Build the Final Strings from the Unique Sets
+            for (String s : uniqueSynonyms) {
+                synonyms.append("- ").append(s).append("\n");
+            }
+
+            for (String a : uniqueAntonyms) {
+                antonyms.append("- ").append(a).append("\n");
+            }
         }
     }
 
+    // Update the UI based on the result
+    private void updateUI() {
+        displayWord(word);
+        displayPhonetic(phonetic);
+        displayDefintion(definition.toString());
+        displaySynonyms(synonyms.toString());
+        displayAntonyms(antonyms.toString());
+    }
+
+    // Display the word
     private void displayWord(String word) {
         if (word != null) {
             binding.wordText.setText(word);
@@ -132,6 +195,7 @@ public class WordDetailFragment extends Fragment {
         }
     }
 
+    // Display the definition
     private void displayDefintion(String definition) {
         if (definition != null) {
             binding.definitionText.setText(definition);
@@ -140,6 +204,19 @@ public class WordDetailFragment extends Fragment {
         }
     }
 
+    // Finds the first phonetic text that has text
+    private String findPhoneticText(Phonetic[] phonetics) {
+        if (phonetics == null) return null;
+
+        for (Phonetic p : phonetics) {
+            if (p.getText() != null && !p.getText().isEmpty()) {
+                return p.getText(); // Return the first one that has text
+            }
+        }
+        return null; // None found
+    }
+
+    // Display the phonetic text
     private void displayPhonetic(String phonetic) {
         if (phonetic != null) {
             binding.phoneticText.setText(phonetic);
@@ -148,6 +225,7 @@ public class WordDetailFragment extends Fragment {
         }
     }
 
+    // Display synonyms of the word
     private void displaySynonyms(String synonyms) {
         if (synonyms != null && !synonyms.isEmpty()) {
             binding.synonymsText.setText(synonyms.toString());
@@ -155,6 +233,8 @@ public class WordDetailFragment extends Fragment {
             binding.synonymsText.setText("No synonyms found.");
         }
     }
+
+    // Display antonyms of the word
 
     private void displayAntonyms(String antonyms) {
         if (antonyms != null && !antonyms.isEmpty()) {
@@ -164,6 +244,19 @@ public class WordDetailFragment extends Fragment {
         }
     }
 
+    // Finds the first phonetic audio that has audio
+    private String findPhoneticAudio(Phonetic[] phonetics) {
+        if (phonetics != null) {
+            for (Phonetic p : phonetics) {
+                if (p.getAudio() != null && !p.getAudio().isEmpty()) {
+                    return p.getAudio();
+                }
+            }
+        }
+        return null;
+    }
+
+    // Play phonetic audio
     private void playAudio() {
         // Check if audio is available
         if (audioUrl == null || audioUrl.isEmpty()) {
@@ -193,37 +286,16 @@ public class WordDetailFragment extends Fragment {
         }
     }
 
-    private String findPhoneticText(Phonetic[] phonetics) {
-        if (phonetics == null) return null;
-
-        for (Phonetic p : phonetics) {
-            if (p.getText() != null && !p.getText().isEmpty()) {
-                return p.getText(); // Return the first one that has text
-            }
-        }
-        return null; // None found
-    }
-
-    private String findPhoneticAudio(Phonetic[] phonetics) {
-        if (phonetics != null) {
-            for (Phonetic p : phonetics) {
-                if (p.getAudio() != null && !p.getAudio().isEmpty()) {
-                    return p.getAudio();
-                }
-            }
-        }
-        return null;
-    }
-
-
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+
         // Release the MediaPlayer
         if (mp != null) {
             mp.release();
             mp = null;
         }
+
         // Clear the binding reference (to avoid memory leaks)
         binding = null;
     }
