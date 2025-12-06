@@ -40,11 +40,11 @@ public class WordDetailFragment extends Fragment {
                              Bundle savedInstanceState) {
         binding = FragmentWordDetailBinding.inflate(inflater, container, false);
 
-        // Initialize the ViewModel
-        viewModel = new ViewModelProvider(this).get(DictionaryViewModel.class);
+        // Initialize the ViewModel (scoped to Activity so it survives fragment recreation)
+        viewModel = new ViewModelProvider(requireActivity()).get(DictionaryViewModel.class);
 
-        // Get the word from the arguments
-        if (getArguments() != null) {
+        // Get the word from the arguments and search only if ViewModel doesn't have a result
+        if (getArguments() != null && viewModel.getWordResult().getValue() == null) {
             String word = getArguments().getString("word");
             if (word != null) {
                 viewModel.searchWord(word);
