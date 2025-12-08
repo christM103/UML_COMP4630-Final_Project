@@ -1,6 +1,6 @@
 package com.mobileapp.defineit;
 
-import static com.mobileapp.defineit.SaveHistory.gethistory;
+import static com.mobileapp.defineit.SearchHistoryManager.gethistory;
 
 import android.os.Bundle;
 
@@ -17,7 +17,7 @@ import com.mobileapp.defineit.databinding.FragmentSearchHistBinding;
 import java.util.List;
 
 
-public class SearchHistFragment extends Fragment {
+public class SearchHistoryFragment extends Fragment {
     FragmentSearchHistBinding binding;
     private ArrayAdapter<String> adapter;
     private List<String> history;

@@ -24,17 +24,8 @@ public class WordDetailFragment extends Fragment {
     DictionaryViewModel viewModel;
     BookmarkViewModel bookmarkViewModel;
     private MediaPlayer mp;
-    private String audioUrl = null;
+    WordDisplay displayModel;
     private boolean isBookmarked = false;
-
-
-    String word;
-    String phonetic;
-    StringBuilder definition;
-    StringBuilder synonyms;
-    StringBuilder antonyms;
-
-
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -56,17 +47,16 @@ public class WordDetailFragment extends Fragment {
         // Observe the result from the ViewModel
         viewModel.getWordResult().observe(getViewLifecycleOwner(), result -> {
             if (result != null) {
-                updateWordData(result);
-                updateUI();
+                displayModel = WordAdapter.adaptToWordDisplay(result);
 
-                audioUrl = findPhoneticAudio(result.getPhonetics());
+                updateUI(displayModel);
 
                 binding.searchEditText.setText("");
                 binding.searchEditText.setError(null);
                 hideKeyboard();
 
                 // Check if this word is bookmarked
-                checkBookmarkStatus(word);
+                checkBookmarkStatus(displayModel.getWord());
             } else {
                 binding.searchEditText.setError("Word not found");
             }
@@ -86,21 +76,21 @@ public class WordDetailFragment extends Fragment {
         });
 
         // Play audio when the button is clicked
-        binding.audioButton.setOnClickListener(v -> playAudio());
+        binding.audioButton.setOnClickListener(v -> playAudio(displayModel.getAudioUrl()));
 
         // Bookmark the word when the button is clicked
-        binding.bookmarkButton.setOnClickListener(v-> toggleBookmark());
+        binding.bookmarkButton.setOnClickListener(v-> toggleBookmark(displayModel));
 
         return binding.getRoot();
     }
 
     // Toggle the bookmark state
-    private void toggleBookmark() {
+    private void toggleBookmark(WordDisplay model) {
         if (!isBookmarked) {
             // Add bookmark to database
             Word bookmarkWord = new Word(
-                word,
-                definition != null ? definition.toString() : "",
+                    model.getWord(),
+                model.getDefinition() != null ? model.getDefinition() : "",
                 null,  // example
                 null,  // partOfSpeech
                 null   // origin
@@ -112,7 +102,7 @@ public class WordDetailFragment extends Fragment {
             Toast.makeText(getContext(), "Word bookmarked", Toast.LENGTH_SHORT).show();
         } else {
             // Remove bookmark from database
-            bookmarkViewModel.deleteByWord(word);
+            bookmarkViewModel.deleteByWord(model.getWord());
 
             binding.bookmarkButton.setImageResource(R.drawable.star_off);
             isBookmarked = false;
@@ -126,11 +116,7 @@ public class WordDetailFragment extends Fragment {
 
         bookmarkViewModel.getWord(word).observe(getViewLifecycleOwner(), bookmarkedWord -> {
             isBookmarked = (bookmarkedWord != null);
-            if (isBookmarked) {
-                binding.bookmarkButton.setImageResource(R.drawable.star_on);
-            } else {
-                binding.bookmarkButton.setImageResource(R.drawable.star_off);
-            }
+            binding.bookmarkButton.setImageResource(isBookmarked? R.drawable.star_on : R.drawable.star_off);
         });
     }
 
@@ -141,82 +127,16 @@ public class WordDetailFragment extends Fragment {
             InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Activity.INPUT_METHOD_SERVICE);
             imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
         }
-
-    }
-
-    // update the word data
-    private void updateWordData(WordResult result) {
-        if (result != null && result.getMeanings() != null) {
-            word = result.getWord();
-            phonetic = findPhoneticText(result.getPhonetics());
-
-            definition = new StringBuilder();
-            synonyms = new StringBuilder();
-            antonyms = new StringBuilder();
-
-            // 1. Create Sets to hold unique words (LinkedHashSet keeps them in order)
-            java.util.Set<String> uniqueSynonyms = new java.util.LinkedHashSet<>();
-            java.util.Set<String> uniqueAntonyms = new java.util.LinkedHashSet<>();
-
-            int defintionCount = 1;
-
-            for (Meaning meaning : result.getMeanings()) {
-
-                // Get synonyms
-                if (meaning.getSynonyms() != null) {
-                    uniqueSynonyms.addAll(meaning.getSynonyms());
-                }
-
-                // Get antonyms
-                if (meaning.getAntonyms() != null) {
-                    uniqueAntonyms.addAll(meaning.getAntonyms());
-                }
-
-                // Get part of speech
-                if (meaning.getDefinitions() != null) {
-                    if (meaning.getPartOfSpeech() != null) {
-                        definition.append("\n").append(meaning.getPartOfSpeech().toUpperCase()).append("\n");
-                    }
-
-                    // Get definitions
-                    for (Definition d : meaning.getDefinitions()) {
-                        definition.append(defintionCount)
-                                .append(". ")
-                                .append(d.getDefinition())
-                                .append("\n\n");
-                        defintionCount++;
-
-                        // Get synonyms
-                        if (d.getSynonyms() != null) {
-                            uniqueSynonyms.addAll(d.getSynonyms());
-                        }
-
-                        // Get antonyms
-                        if (d.getAntonyms() != null) {
-                            uniqueAntonyms.addAll(d.getAntonyms());
-                        }
-                    }
-                }
-            }
-
-            // Build the Final Strings from the Unique Sets
-            for (String s : uniqueSynonyms) {
-                synonyms.append("- ").append(s).append("\n");
-            }
-
-            for (String a : uniqueAntonyms) {
-                antonyms.append("- ").append(a).append("\n");
-            }
-        }
     }
 
     // Update the UI based on the result
-    private void updateUI() {
-        displayWord(word);
-        displayPhonetic(phonetic);
-        displayDefintion(definition.toString());
-        displaySynonyms(synonyms.toString());
-        displayAntonyms(antonyms.toString());
+    private void updateUI(WordDisplay model) {
+        if (model == null) return;
+        displayWord(model.getWord());
+        displayPhonetic(model.getPhonetic());
+        displayDefintion(model.getDefinition());
+        displaySynonyms(model.getSynonymsString());
+        displayAntonyms(model.getAntonymsString());
     }
 
     // Display the word
@@ -237,17 +157,7 @@ public class WordDetailFragment extends Fragment {
         }
     }
 
-    // Finds the first phonetic text that has text
-    private String findPhoneticText(Phonetic[] phonetics) {
-        if (phonetics == null) return null;
 
-        for (Phonetic p : phonetics) {
-            if (p.getText() != null && !p.getText().isEmpty()) {
-                return p.getText(); // Return the first one that has text
-            }
-        }
-        return null; // None found
-    }
 
     // Display the phonetic text
     private void displayPhonetic(String phonetic) {
@@ -277,20 +187,10 @@ public class WordDetailFragment extends Fragment {
         }
     }
 
-    // Finds the first phonetic audio that has audio
-    private String findPhoneticAudio(Phonetic[] phonetics) {
-        if (phonetics != null) {
-            for (Phonetic p : phonetics) {
-                if (p.getAudio() != null && !p.getAudio().isEmpty()) {
-                    return p.getAudio();
-                }
-            }
-        }
-        return null;
-    }
+
 
     // Play phonetic audio
-    private void playAudio() {
+    private void playAudio(String audioUrl) {
         // Check if audio is available
         if (audioUrl == null || audioUrl.isEmpty()) {
             Toast.makeText(getContext(), "No audio available", Toast.LENGTH_SHORT).show();

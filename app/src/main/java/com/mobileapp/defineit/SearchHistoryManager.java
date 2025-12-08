@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SaveHistory {
+public class SearchHistoryManager {
     // File to save history
 
     private static final String File_name = "search_history.txt";

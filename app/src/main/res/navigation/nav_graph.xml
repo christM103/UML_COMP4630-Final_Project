@@ -37,7 +37,7 @@
     </fragment>
     <fragment
         android:id="@+id/searchHistFragment"
-        android:name="com.mobileapp.defineit.SearchHistFragment"
+        android:name="com.mobileapp.defineit.SearchHistoryFragment"
         android:label="fragment_search_hist"
         tools:layout="@layout/fragment_search_hist" />
     <fragment
