@@ -102,4 +102,16 @@ public class WordAdapter {
                 antonyms.toString().trim()
         );
     }
+
+    public static WordDisplay adaptToWordDisplay(Word word) {
+        return new WordDisplay(
+                word.getWord(),
+                word.getDefinition(),
+                null,
+                null,
+                null,
+                null
+        );
+
+    }
 }

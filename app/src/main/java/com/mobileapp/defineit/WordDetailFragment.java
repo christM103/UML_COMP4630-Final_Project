@@ -18,8 +18,6 @@ import com.mobileapp.defineit.databinding.FragmentWordDetailBinding;
 
 import java.io.IOException;
 import java.util.List;
-import com.mobileapp.defineit.databinding.FragmentSearchHistBinding;
-
 
 public class WordDetailFragment extends Fragment {
     FragmentWordDetailBinding binding;
@@ -28,6 +26,8 @@ public class WordDetailFragment extends Fragment {
     private MediaPlayer mp;
     WordDisplay displayModel;
     private boolean isBookmarked = false;
+
+    private String currentSearchedWord;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -43,6 +43,7 @@ public class WordDetailFragment extends Fragment {
             String word = getArguments().getString("word");
             if (word != null) {
                 SearchHistoryManager.add_word(requireContext(), word);
+                currentSearchedWord = word;
                 viewModel.searchWord(word);
             }
         }
@@ -61,7 +62,11 @@ public class WordDetailFragment extends Fragment {
                 // Check if this word is bookmarked
                 checkBookmarkStatus(displayModel.getWord());
             } else {
-                binding.searchEditText.setError("Word not found");
+                if (currentSearchedWord != null) {
+                    checkOfflineBookmark(currentSearchedWord);
+                } else {
+                    binding.searchEditText.setError("Word not found");
+                }
             }
         });
 
@@ -73,12 +78,12 @@ public class WordDetailFragment extends Fragment {
             // Search for the word
             if (!inputWord.isEmpty()) {
                 SearchHistoryManager.add_word(requireContext(),inputWord);
+                currentSearchedWord = inputWord;
                 viewModel.searchWord(inputWord);
 
             } else {
                 binding.searchEditText.setError("Please enter a word");
             }
-
         });
 
         // Play audio when the button is clicked
@@ -126,11 +131,24 @@ public class WordDetailFragment extends Fragment {
         });
     }
 
+    private void checkOfflineBookmark(String word) {
+        bookmarkViewModel.getWord(word).observe(getViewLifecycleOwner(), bookmarkedWord -> {
+            if (bookmarkedWord != null) {
+                displayModel = WordAdapter.adaptToWordDisplay(bookmarkedWord);
+                updateUI(displayModel);
+                binding.searchEditText.setError(null);
+                Toast.makeText(getContext(), "Displaying saved offline data.", Toast.LENGTH_SHORT).show();
+            } else {
+                binding.searchEditText.setError("Word not found (offline). Check connectivity.");
+            }
+        });
+    }
+
     // Hide the keyboard
     private void hideKeyboard() {
-        View view = getActivity().getCurrentFocus();
+        View view = requireActivity().getCurrentFocus();
         if (view != null) {
-            InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Activity.INPUT_METHOD_SERVICE);
+            InputMethodManager imm = (InputMethodManager) requireActivity().getSystemService(Activity.INPUT_METHOD_SERVICE);
             imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
         }
     }
@@ -138,62 +156,27 @@ public class WordDetailFragment extends Fragment {
     // Update the UI based on the result
     private void updateUI(WordDisplay model) {
         if (model == null) return;
-        displayWord(model.getWord());
-        displayPhonetic(model.getPhonetic());
-        displayDefintion(model.getDefinition());
-        displaySynonyms(model.getSynonymsString());
-        displayAntonyms(model.getAntonymsString());
+
+        // Display Word
+        String word = model.getWord();
+        binding.wordText.setText(word != null? word : "No word found");
+
+        // Display Definition
+        String definition = model.getDefinition();
+        binding.definitionText.setText(definition != null? definition : "No definition found");
+
+        // Display Phonetic
+        String phonetic = model.getPhonetic();
+        binding.phoneticText.setText(phonetic != null? phonetic : "No phonetic found");
+
+        // Display synonyms
+        String synonyms = model.getSynonymsString();
+        binding.synonymsText.setText(synonyms != null? synonyms : "No synonyms found");
+
+        // Display antonyms
+        String antonyms = model.getAntonymsString();
+        binding.antonymsText.setText(antonyms != null? antonyms : "No antonyms found");
     }
-
-    // Display the word
-    private void displayWord(String word) {
-        if (word != null) {
-            binding.wordText.setText(word);
-        } else {
-            binding.wordText.setText("No word found.");
-        }
-    }
-
-    // Display the definition
-    private void displayDefintion(String definition) {
-        if (definition != null) {
-            binding.definitionText.setText(definition);
-        } else {
-            binding.definitionText.setText("No definition found.");
-        }
-    }
-
-
-
-    // Display the phonetic text
-    private void displayPhonetic(String phonetic) {
-        if (phonetic != null) {
-            binding.phoneticText.setText(phonetic);
-        } else {
-            binding.phoneticText.setText("No phonetic found.");
-        }
-    }
-
-    // Display synonyms of the word
-    private void displaySynonyms(String synonyms) {
-        if (synonyms != null && !synonyms.isEmpty()) {
-            binding.synonymsText.setText(synonyms.toString());
-        } else {
-            binding.synonymsText.setText("No synonyms found.");
-        }
-    }
-
-    // Display antonyms of the word
-
-    private void displayAntonyms(String antonyms) {
-        if (antonyms != null && !antonyms.isEmpty()) {
-            binding.antonymsText.setText(antonyms.toString());
-        } else {
-            binding.antonymsText.setText("No antonyms found.");
-        }
-    }
-
-
 
     // Play phonetic audio
     private void playAudio(String audioUrl) {
@@ -222,6 +205,16 @@ public class WordDetailFragment extends Fragment {
         } catch (IOException e) {
             e.printStackTrace();
             Snackbar.make(binding.getRoot(), "Error playing audio", Snackbar.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        if (mp != null) {
+            mp.stop();
+            mp.release();
+            mp = null;
         }
     }
 
