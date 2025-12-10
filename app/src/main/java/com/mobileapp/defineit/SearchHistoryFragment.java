@@ -30,7 +30,7 @@ public class SearchHistoryFragment extends Fragment {
         View view = binding.getRoot();
 
         // load history
-        history = gethistory(requireContext());
+        history = SearchHistoryManager.gethistory(requireContext());
         // creat adpater
          adapter = new ArrayAdapter<>(
                 requireContext(),
@@ -41,7 +41,12 @@ public class SearchHistoryFragment extends Fragment {
 
         binding.historyListView.setOnItemClickListener((parent,v,position,id)->{
             String slectedword = history.get(position);
-            Toast.makeText(requireContext(),"Selected" + slectedword, Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(),"Selected " + slectedword, Toast.LENGTH_SHORT).show();
+        });
+
+        binding.clearHistoryButton.setOnClickListener(v ->{
+            SearchHistoryManager.clear_history(requireContext());
+            refreshHistory();
         });
 
         //update empty state

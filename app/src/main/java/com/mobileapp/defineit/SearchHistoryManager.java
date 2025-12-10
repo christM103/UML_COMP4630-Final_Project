@@ -21,7 +21,6 @@ public class SearchHistoryManager {
 
     // add word to the history, if exist moves word to top
     public static synchronized void add_word(Context context, String word){
-
         if (word == null || word.trim().isEmpty()){
             return;
         }
@@ -31,33 +30,37 @@ public class SearchHistoryManager {
         // Get the current history list
         List<String> history = gethistory(context);
 
+        // DEBUG: Check what we're getting
+        android.util.Log.d("SearchHistory", "Current history size: " + history.size());
+        android.util.Log.d("SearchHistory", "Adding word: " + word);
+
         // remove existing word
         history.remove(word);
 
         // add word to top
-        history.add(0,word);
+        history.add(0, word);
 
         // limit the size
         if(history.size() > Max_words){
-            history= history.subList(0,Max_words);
-
+            history = history.subList(0, Max_words);
         }
+
+        // DEBUG: Check what we're saving
+        android.util.Log.d("SearchHistory", "Saving history size: " + history.size());
 
         // write to file
         try(FileOutputStream outputStream = new FileOutputStream(file)){
             StringBuilder fh = new StringBuilder();
             for(String w : history){
                 fh.append(w).append("\n");
-
             }
-           outputStream.write(fh.toString().getBytes(StandardCharsets.UTF_8));
-
+            outputStream.write(fh.toString().getBytes(StandardCharsets.UTF_8));
+            android.util.Log.d("SearchHistory", "Successfully saved to file");
         } catch (IOException e){
+            android.util.Log.e("SearchHistory", "Error saving: " + e.getMessage());
             e.printStackTrace();
         }
-
     }
-
     // get the search history from file
     public static synchronized List<String> gethistory(Context context)
     {
@@ -105,6 +108,7 @@ public class SearchHistoryManager {
             for (String w : history){
                 content.append(w).append("\n");
             }
+            outputStream.write(content.toString().getBytes(StandardCharsets.UTF_8));
         }catch (IOException e){
             e.printStackTrace();
         }

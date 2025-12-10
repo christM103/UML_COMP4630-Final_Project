@@ -18,6 +18,8 @@ import com.mobileapp.defineit.databinding.FragmentWordDetailBinding;
 
 import java.io.IOException;
 import java.util.List;
+import com.mobileapp.defineit.databinding.FragmentSearchHistBinding;
+
 
 public class WordDetailFragment extends Fragment {
     FragmentWordDetailBinding binding;
@@ -40,6 +42,7 @@ public class WordDetailFragment extends Fragment {
         if (getArguments() != null && viewModel.getWordResult().getValue() == null) {
             String word = getArguments().getString("word");
             if (word != null) {
+                SearchHistoryManager.add_word(requireContext(), word);
                 viewModel.searchWord(word);
             }
         }
@@ -69,10 +72,13 @@ public class WordDetailFragment extends Fragment {
 
             // Search for the word
             if (!inputWord.isEmpty()) {
+                SearchHistoryManager.add_word(requireContext(),inputWord);
                 viewModel.searchWord(inputWord);
+
             } else {
                 binding.searchEditText.setError("Please enter a word");
             }
+
         });
 
         // Play audio when the button is clicked
