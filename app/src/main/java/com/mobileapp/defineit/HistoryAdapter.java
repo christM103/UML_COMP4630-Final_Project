@@ -15,7 +15,7 @@ import java.util.List;
 public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryViewHolder> {
 
     private List<String> history = new ArrayList<>();
-    private OnHistoryClickListener listener;
+    private final OnHistoryClickListener listener;
 
     public interface OnHistoryClickListener {
         void onSearchClick(String word);
