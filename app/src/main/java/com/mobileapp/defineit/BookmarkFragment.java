@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -33,8 +34,13 @@ public class BookmarkFragment extends Fragment {
             public void onSearchClick(Word word) {
                 Bundle bundle = new Bundle();
                 bundle.putString("word", word.getWord());
-                Navigation.findNavController(binding.getRoot())
-                        .navigate(R.id.action_bookmarkFragment_to_wordDetailFragment, bundle);
+                NavController navController = Navigation.findNavController(binding.getRoot());
+
+                // Pop the current fragment from the back stack
+                navController.popBackStack();
+
+                // Navigate to WordDetailFragment
+                navController.navigate(R.id.wordDetailFragment, bundle);
             }
 
             @Override

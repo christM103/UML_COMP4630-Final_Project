@@ -52,7 +52,7 @@ public class WordDetailFragment extends Fragment {
         // Observe the result from the ViewModel
         viewModel.getWordResult().observe(getViewLifecycleOwner(), result -> {
             if (result != null) {
-                if (currentSearchedWord != null) {
+                if (result.getWord() != null) {
                     SearchHistoryManager.addWord(requireContext(), currentSearchedWord);
                 }
                 displayModel = WordAdapter.adaptToWordDisplay(result);

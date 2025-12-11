@@ -45,7 +45,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Search"
+                android:contentDescription="@string/search_button"
                 android:src="@android:drawable/ic_menu_search"
                 android:padding="12dp" />
 

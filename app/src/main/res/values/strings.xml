@@ -9,10 +9,13 @@
 
     <!--  Search Bar Strings  -->
     <string name="search_prompt">Type your word here…</string>
+    <string name="search_button">Search</string>
+
 
     <!--  Word Detail Screen Strings  -->
     <string name="word_text">Word</string>
     <string name="phonetic_spelling">Phonetic Spelling:</string>
+    <string name="play_audio">Play Audio</string>
     <string name="definition_prompt_text">Definition:</string>
     <string name="definition_text">Loading definition…</string>
     <string name="synonyms_prompt_text">Synonyms:</string>
@@ -22,6 +25,12 @@
 
     <!--  Search History Strings  -->
     <string name="searchHistStringPrompt">Previously Searched Words</string>
+    <string name="clear_all">Clear All</string>
+    <string name="no_history">No history available.</string>
+
+<!--  Bookmarks strings  -->
+    <string name="bookmarks_prompt">Bookmarked Words</string>
+    <string name="no_bookmarks">No bookmarks available.</string>
 
 
     <!--  Navigation Drawer Strings  -->

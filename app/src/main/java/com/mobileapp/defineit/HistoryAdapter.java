@@ -67,7 +67,7 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryV
     }
 
     static class HistoryViewHolder extends RecyclerView.ViewHolder {
-        private final TextView wordText; // Added final keyword (best practice)
+        private final TextView wordText;
         private final ImageButton searchButton;
         private final ImageButton deleteButton;
 

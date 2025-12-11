@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -40,8 +41,14 @@ public class SearchHistoryFragment extends Fragment {
                 // Action: Navigate to WordDetailFragment
                 Bundle bundle = new Bundle();
                 bundle.putString("word", word);
-                Navigation.findNavController(binding.getRoot())
-                        .navigate(R.id.action_searchHistFragment_to_wordDetailFragment, bundle);
+
+                NavController navController = Navigation.findNavController(binding.getRoot());
+
+                // Pop the current fragment from the back stack
+                navController.popBackStack();
+
+
+                navController.navigate(R.id.wordDetailFragment, bundle);
             }
 
             @Override
@@ -75,8 +82,7 @@ public class SearchHistoryFragment extends Fragment {
 
     private void refreshHistory() {
         // Load data directly from the utility class
-        List<String> newHistory = SearchHistoryManager.getHistory(requireContext());
-        historyList = newHistory;
+        historyList = SearchHistoryManager.getHistory(requireContext());
 
         // Set data on the adapter (Pass a new ArrayList for thread safety/reference break)
         adapter.setHistory(new ArrayList<>(historyList));
