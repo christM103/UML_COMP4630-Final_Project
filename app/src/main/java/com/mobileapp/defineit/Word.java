@@ -24,12 +24,24 @@ public class Word {
     @ColumnInfo(name = "origin")
     private String origin;
 
-    public Word(@NonNull String word, String definition, String example, String partOfSpeech, String origin) {
+    @ColumnInfo(name = "phonetic")
+    private String phonetic;
+
+    @ColumnInfo(name = "synonyms")
+    private String synonyms;
+
+    @ColumnInfo(name = "antonyms")
+    private String antonyms;
+
+    public Word(@NonNull String word, String definition, String example, String partOfSpeech, String origin, String phonetic, String synonyms, String antonyms) {
         this.word = word;
         this.definition = definition;
         this.example = example;
         this.partOfSpeech = partOfSpeech;
         this.origin = origin;
+        this.phonetic = phonetic;
+        this.synonyms = synonyms;
+        this.antonyms = antonyms;
     }
 
     @NonNull
@@ -71,5 +83,29 @@ public class Word {
 
     public void setOrigin(String origin) {
         this.origin = origin;
+    }
+
+    public String getPhonetic() {
+        return phonetic;
+    }
+
+    public void setPhonetic(String phonetic) {
+        this.phonetic = phonetic;
+    }
+
+    public String getSynonyms() {
+        return synonyms;
+    }
+
+    public void setSynonyms(String synonyms) {
+        this.synonyms = synonyms;
+    }
+
+    public String getAntonyms() {
+        return antonyms;
+    }
+
+    public void setAntonyms(String antonyms) {
+        this.antonyms = antonyms;
     }
 }

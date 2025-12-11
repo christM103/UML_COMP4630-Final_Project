@@ -101,13 +101,15 @@ public class WordDetailFragment extends Fragment {
     // Toggle the bookmark state
     private void toggleBookmark(WordDisplay model) {
         if (!isBookmarked) {
-            // Add bookmark to database
             Word bookmarkWord = new Word(
                     model.getWord(),
                 model.getDefinition() != null ? model.getDefinition() : "",
-                null,  // example
-                null,  // partOfSpeech
-                null   // origin
+                null,
+                null,
+                null,
+                model.getPhonetic(),
+                model.getSynonymsString(),
+                model.getAntonymsString()
             );
             bookmarkViewModel.insert(bookmarkWord);
 

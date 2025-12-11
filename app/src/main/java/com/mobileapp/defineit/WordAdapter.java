@@ -107,10 +107,10 @@ public class WordAdapter {
         return new WordDisplay(
                 word.getWord(),
                 word.getDefinition(),
+                word.getPhonetic(),
                 null,
-                null,
-                null,
-                null
+                word.getSynonyms(),
+                word.getAntonyms()
         );
 
     }
