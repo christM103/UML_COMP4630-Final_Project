@@ -3,6 +3,7 @@ package com.mobileapp.defineit;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,7 +26,10 @@ public class SearchBarFragment extends Fragment {
                 Bundle bundle = new Bundle();
                 bundle.putString("word", inputWord);
 
-                Navigation.findNavController(v).navigate(R.id.action_searchBarFragment_to_wordDetailFragment, bundle);
+                NavController navController = Navigation.findNavController(v);
+                navController.popBackStack();
+                navController.navigate(R.id.wordDetailFragment, bundle);
+
             } else {
                 binding.searchBar.setError("Please enter a word");
             }
