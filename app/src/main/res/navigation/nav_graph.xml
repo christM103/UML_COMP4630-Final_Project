@@ -39,7 +39,11 @@
         android:id="@+id/searchHistFragment"
         android:name="com.mobileapp.defineit.SearchHistoryFragment"
         android:label="fragment_search_hist"
-        tools:layout="@layout/fragment_search_hist" />
+        tools:layout="@layout/fragment_search_hist" >
+        <action
+            android:id="@+id/action_searchHistFragment_to_wordDetailFragment"
+            app:destination="@id/wordDetailFragment" />
+    </fragment>
     <fragment
         android:id="@+id/helpFragment"
         android:name="com.mobileapp.defineit.HelpFragment"

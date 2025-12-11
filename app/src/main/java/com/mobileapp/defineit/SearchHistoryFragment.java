@@ -1,80 +1,98 @@
 package com.mobileapp.defineit;
 
-import static com.mobileapp.defineit.SearchHistoryManager.gethistory;
-
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
 import com.mobileapp.defineit.databinding.FragmentSearchHistBinding;
 
+import java.util.ArrayList;
 import java.util.List;
-
 
 public class SearchHistoryFragment extends Fragment {
     FragmentSearchHistBinding binding;
-    private ArrayAdapter<String> adapter;
-    private List<String> history;
 
+    // FIX: Initialize historyList to an empty ArrayList to prevent NullPointerExceptions
+    private List<String> historyList = new ArrayList<>();
+    private HistoryAdapter adapter;
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+        // Inflate the correct layout binding
         binding = FragmentSearchHistBinding.inflate(inflater, container, false);
-        View view = binding.getRoot();
 
-        // load history
-        history = SearchHistoryManager.gethistory(requireContext());
-        // creat adpater
-         adapter = new ArrayAdapter<>(
-                requireContext(),
-                android.R.layout.simple_list_item_1,
-                history
-        );
-        binding.historyListView.setAdapter(adapter);
+        // 1. Initialize RecyclerView
+        binding.historyRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
 
-        binding.historyListView.setOnItemClickListener((parent,v,position,id)->{
-            String slectedword = history.get(position);
-            Toast.makeText(requireContext(),"Selected " + slectedword, Toast.LENGTH_SHORT).show();
+        // 2. Initialize Adapter and Click Listener
+        adapter = new HistoryAdapter(new HistoryAdapter.OnHistoryClickListener() {
+            @Override
+            public void onSearchClick(String word) {
+                // Action: Navigate to WordDetailFragment
+                Bundle bundle = new Bundle();
+                bundle.putString("word", word);
+                Navigation.findNavController(binding.getRoot())
+                        .navigate(R.id.action_searchHistFragment_to_wordDetailFragment, bundle);
+            }
+
+            @Override
+            public void onDeleteClick(String word) {
+                // Action: Delete a single item from the history file
+                SearchHistoryManager.removeWord(requireContext(), word);
+                Toast.makeText(requireContext(), "Deleted: " + word, Toast.LENGTH_SHORT).show();
+                refreshHistory();
+            }
         });
+        binding.historyRecyclerView.setAdapter(adapter);
 
-        binding.clearHistoryButton.setOnClickListener(v ->{
-            SearchHistoryManager.clear_history(requireContext());
+        // 3. Set Clear All Button Listener
+        binding.clearHistoryButton.setOnClickListener(v -> {
+            SearchHistoryManager.clearHistory(requireContext());
             refreshHistory();
+            Toast.makeText(requireContext(), "Search history cleared", Toast.LENGTH_SHORT).show();
         });
 
-        //update empty state
-        updateEmptyState();
-        return view;
+        // Load initial data and set up empty state
+        refreshHistory();
 
+        return binding.getRoot();
     }
 
-    public void onResume(){
+    @Override
+    public void onResume() {
         super.onResume();
-        // refresh history when return to the secreen
         refreshHistory();
     }
-    private void refreshHistory(){
-        history.clear();
-        history.addAll(gethistory(requireContext()));
-        adapter.notifyDataSetChanged();
+
+    private void refreshHistory() {
+        // Load data directly from the utility class
+        List<String> newHistory = SearchHistoryManager.getHistory(requireContext());
+        historyList = newHistory;
+
+        // Set data on the adapter (Pass a new ArrayList for thread safety/reference break)
+        adapter.setHistory(new ArrayList<>(historyList));
+
         updateEmptyState();
     }
 
-    private void updateEmptyState(){
-        if(history.isEmpty()){
+    private void updateEmptyState() {
+        if (historyList.isEmpty()) {
             binding.emptyHistoryText.setVisibility(View.VISIBLE);
-            binding.historyListView.setVisibility(View.GONE);
+            binding.historyRecyclerView.setVisibility(View.GONE);
+            binding.clearHistoryButton.setVisibility(View.GONE);
         } else {
             binding.emptyHistoryText.setVisibility(View.GONE);
-            binding.historyListView.setVisibility(View.VISIBLE);
-
+            binding.historyRecyclerView.setVisibility(View.VISIBLE);
+            binding.clearHistoryButton.setVisibility(View.VISIBLE);
         }
     }
 
@@ -83,5 +101,4 @@ public class SearchHistoryFragment extends Fragment {
         super.onDestroyView();
         binding = null;
     }
-
 }

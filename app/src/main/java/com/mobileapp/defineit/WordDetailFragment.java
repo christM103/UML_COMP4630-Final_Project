@@ -17,7 +17,6 @@ import com.google.android.material.snackbar.Snackbar;
 import com.mobileapp.defineit.databinding.FragmentWordDetailBinding;
 
 import java.io.IOException;
-import java.util.List;
 
 public class WordDetailFragment extends Fragment {
     FragmentWordDetailBinding binding;
@@ -38,21 +37,25 @@ public class WordDetailFragment extends Fragment {
         viewModel = new ViewModelProvider(requireActivity()).get(DictionaryViewModel.class);
         bookmarkViewModel = new ViewModelProvider(requireActivity()).get(BookmarkViewModel.class);
 
+        String wordFromArgs = null;
+        if (getArguments() != null) {
+            wordFromArgs = getArguments().getString("word");
+        }
+
         // Get the word from the arguments and search only if ViewModel doesn't have a result
-        if (getArguments() != null && viewModel.getWordResult().getValue() == null) {
-            String word = getArguments().getString("word");
-            if (word != null) {
-                SearchHistoryManager.add_word(requireContext(), word);
-                currentSearchedWord = word;
-                viewModel.searchWord(word);
-            }
+        if (wordFromArgs != null) {
+            currentSearchedWord = wordFromArgs;
+            viewModel.searchWord(wordFromArgs);
+            setArguments(null);
         }
 
         // Observe the result from the ViewModel
         viewModel.getWordResult().observe(getViewLifecycleOwner(), result -> {
             if (result != null) {
+                if (currentSearchedWord != null) {
+                    SearchHistoryManager.addWord(requireContext(), currentSearchedWord);
+                }
                 displayModel = WordAdapter.adaptToWordDisplay(result);
-
                 updateUI(displayModel);
 
                 binding.searchEditText.setText("");
@@ -77,7 +80,6 @@ public class WordDetailFragment extends Fragment {
 
             // Search for the word
             if (!inputWord.isEmpty()) {
-                SearchHistoryManager.add_word(requireContext(),inputWord);
                 currentSearchedWord = inputWord;
                 viewModel.searchWord(inputWord);
 
@@ -139,7 +141,7 @@ public class WordDetailFragment extends Fragment {
                 binding.searchEditText.setError(null);
                 Toast.makeText(getContext(), "Displaying saved offline data.", Toast.LENGTH_SHORT).show();
             } else {
-                binding.searchEditText.setError("Word not found (offline). Check connectivity.");
+                binding.searchEditText.setError("Word not found.");
             }
         });
     }
@@ -221,14 +223,10 @@ public class WordDetailFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-
-        // Release the MediaPlayer
         if (mp != null) {
             mp.release();
             mp = null;
         }
-
-        // Clear the binding reference (to avoid memory leaks)
         binding = null;
     }
 }

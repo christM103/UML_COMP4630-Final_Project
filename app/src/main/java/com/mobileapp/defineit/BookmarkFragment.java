@@ -13,6 +13,8 @@ import android.view.ViewGroup;
 
 import com.mobileapp.defineit.databinding.FragmentBookmarkBinding;
 
+import java.util.List;
+
 public class BookmarkFragment extends Fragment {
     FragmentBookmarkBinding binding;
     private BookmarkViewModel bookmarkViewModel;
@@ -46,9 +48,21 @@ public class BookmarkFragment extends Fragment {
             if (words != null) {
                 adapter.setBookmarks(words);
             }
+
+            updateEmptyState(words);
         });
 
         return binding.getRoot();
+    }
+
+    private void updateEmptyState(List<Word> bookmarks) {
+        if (bookmarks == null || bookmarks.isEmpty()) {
+            binding.emptyBookmarkText.setVisibility(View.VISIBLE);
+            binding.bookmarksRecyclerView.setVisibility(View.GONE);
+        } else {
+            binding.emptyBookmarkText.setVisibility(View.GONE);
+            binding.bookmarksRecyclerView.setVisibility(View.VISIBLE);
+        }
     }
 
     @Override

@@ -20,7 +20,7 @@ public class SearchHistoryManager {
     private static final int  Max_words = 10;
 
     // add word to the history, if exist moves word to top
-    public static synchronized void add_word(Context context, String word){
+    public static synchronized void addWord(Context context, String word){
         if (word == null || word.trim().isEmpty()){
             return;
         }
@@ -28,7 +28,7 @@ public class SearchHistoryManager {
         File file = new File(context.getFilesDir(), File_name);
 
         // Get the current history list
-        List<String> history = gethistory(context);
+        List<String> history = getHistory(context);
 
         // DEBUG: Check what we're getting
         android.util.Log.d("SearchHistory", "Current history size: " + history.size());
@@ -62,7 +62,7 @@ public class SearchHistoryManager {
         }
     }
     // get the search history from file
-    public static synchronized List<String> gethistory(Context context)
+    public static synchronized List<String> getHistory(Context context)
     {
         File file = new File(context.getFilesDir(),File_name);
         List<String> list = new ArrayList<>();
@@ -86,14 +86,14 @@ public class SearchHistoryManager {
 
 
     // clear a specific word from history history
-    public static synchronized void remove_word(Context content, String word){
-        List<String>history = gethistory(content);
+    public static synchronized void removeWord(Context content, String word){
+        List<String>history = getHistory(content);
         history.remove(word);
-        savehistory(content,history);
+        saveHistory(content,history);
     }
 
     // clear all history
-    public static synchronized void clear_history(Context context){
+    public static synchronized void clearHistory(Context context){
         File file = new File(context.getFilesDir(),File_name);
         if (file.exists()){
             file.delete();
@@ -101,7 +101,7 @@ public class SearchHistoryManager {
     }
 
     // save history to file
-    private static void savehistory(Context context, List<String> history){
+    private static void saveHistory(Context context, List<String> history){
         File file = new File(context.getFilesDir(),File_name);
         try (FileOutputStream outputStream = new FileOutputStream(file)){
             StringBuilder content = new StringBuilder();
@@ -112,7 +112,5 @@ public class SearchHistoryManager {
         }catch (IOException e){
             e.printStackTrace();
         }
-
     }
-
 }
