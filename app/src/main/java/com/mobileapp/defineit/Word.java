@@ -33,6 +33,7 @@ public class Word {
     @ColumnInfo(name = "antonyms")
     private String antonyms;
 
+    // holds a word with its details for the database
     public Word(@NonNull String word, String definition, String example, String partOfSpeech, String origin, String phonetic, String synonyms, String antonyms) {
         this.word = word;
         this.definition = definition;
@@ -44,68 +45,45 @@ public class Word {
         this.antonyms = antonyms;
     }
 
+    // gets the word
     @NonNull
     public String getWord() {
         return word;
     }
 
-    public void setWord(@NonNull String word) {
-        this.word = word;
-    }
-
+    // gets the definition
     public String getDefinition() {
         return definition;
     }
 
-    public void setDefinition(String definition) {
-        this.definition = definition;
-    }
-
+    // gets the example
     public String getExample() {
         return example;
     }
 
-    public void setExample(String example) {
-        this.example = example;
-    }
-
+    // gets the part of speech
     public String getPartOfSpeech() {
         return partOfSpeech;
     }
 
-    public void setPartOfSpeech(String partOfSpeech) {
-        this.partOfSpeech = partOfSpeech;
-    }
-
+    // gets the origin
     public String getOrigin() {
         return origin;
     }
 
-    public void setOrigin(String origin) {
-        this.origin = origin;
-    }
-
+    // gets the phonetic text
     public String getPhonetic() {
         return phonetic;
     }
 
-    public void setPhonetic(String phonetic) {
-        this.phonetic = phonetic;
-    }
-
+    // gets the synonyms
     public String getSynonyms() {
         return synonyms;
     }
 
-    public void setSynonyms(String synonyms) {
-        this.synonyms = synonyms;
-    }
-
+    // gets the antonyms
     public String getAntonyms() {
         return antonyms;
     }
 
-    public void setAntonyms(String antonyms) {
-        this.antonyms = antonyms;
-    }
 }

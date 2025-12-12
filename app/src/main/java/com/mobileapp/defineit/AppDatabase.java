@@ -19,9 +19,13 @@ public abstract class AppDatabase extends RoomDatabase {
 
     private static volatile AppDatabase INSTANCE;
     private static final int NUMBER_OF_THREADS = 4;
+
+    // ExecutorService for database operations
     public static final ExecutorService databaseWriteExecutor =
             Executors.newFixedThreadPool(NUMBER_OF_THREADS);
 
+    // Migration from version 1 to version 2
+    // Adds columns for phonetic, synonyms, and antonyms
     static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase database) {
@@ -31,6 +35,7 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    // Gets an instance of the Database
     public static AppDatabase getDatabase(final Context context) {
         if (INSTANCE == null) {
             synchronized (AppDatabase.class) {

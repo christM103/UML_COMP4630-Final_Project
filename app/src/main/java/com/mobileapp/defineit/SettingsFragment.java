@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 
 import com.mobileapp.defineit.databinding.FragmentSettingsBinding;
 
+// Settings Fragment
 public class SettingsFragment extends Fragment {
     private FragmentSettingsBinding binding;
     private SharedPreferences sharedPreferences;
@@ -39,33 +40,38 @@ public class SettingsFragment extends Fragment {
         binding.darkModeSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             editor.putBoolean("dark_mode", isChecked);
             editor.apply();
+            // TODO Apply the new theme
+
         });
 
         // Font Size Radio Group
         binding.fontSizeGroup.setOnCheckedChangeListener((group, checkedId) -> {
-
+            // TODO Save the selected font size to SharedPreferences
         });
-
 
         binding.fontStyleGroup.setOnCheckedChangeListener((group, checkedId) -> {
-
+            // TODO Save the selected font style to SharedPreferences
         });
-
-
 
         return binding.getRoot();
     }
 
+    // checks the font size radio button
     private void checkFontSizeRadio(String size) {
-        if (size.equals("small")) {
-            binding.fontSizeGroup.check(binding.fontSmall.getId());
-        } else if (size.equals("medium")) {
-            binding.fontSizeGroup.check(binding.fontMedium.getId());
-        } else if (size.equals("large")) {
-            binding.fontSizeGroup.check(binding.fontLarge.getId());
+        switch (size) {
+            case "small":
+                binding.fontSizeGroup.check(binding.fontSmall.getId());
+                break;
+            case "medium":
+                binding.fontSizeGroup.check(binding.fontMedium.getId());
+                break;
+            case "large":
+                binding.fontSizeGroup.check(binding.fontLarge.getId());
+                break;
         }
     }
 
+    // checks the font style radio button
     private void checkFontStyleRadio(String style) {
         if (style.equals("sans")) {
             binding.fontStyleGroup.check(binding.fontSans.getId());
@@ -73,8 +79,6 @@ public class SettingsFragment extends Fragment {
             binding.fontStyleGroup.check(binding.fontSerif.getId());
         }
     }
-
-//    private
 
     @Override
     public void onDestroyView() {

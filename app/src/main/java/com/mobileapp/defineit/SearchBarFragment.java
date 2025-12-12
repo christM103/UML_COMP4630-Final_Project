@@ -22,14 +22,15 @@ public class SearchBarFragment extends Fragment {
         binding.searchButton.setOnClickListener(v -> {
             String inputWord = binding.searchBar.getText().toString().trim();
 
+            // Search for the word
             if (!inputWord.isEmpty()) {
+                // passes word to word detail fragment
                 Bundle bundle = new Bundle();
                 bundle.putString("word", inputWord);
 
                 NavController navController = Navigation.findNavController(v);
                 navController.popBackStack();
                 navController.navigate(R.id.wordDetailFragment, bundle);
-
             } else {
                 binding.searchBar.setError("Please enter a word");
             }

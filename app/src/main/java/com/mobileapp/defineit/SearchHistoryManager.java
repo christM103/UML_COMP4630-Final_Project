@@ -13,7 +13,6 @@ import java.util.List;
 
 public class SearchHistoryManager {
     // File to save history
-
     private static final String File_name = "search_history.txt";
 
     // max number of words in history
@@ -61,6 +60,7 @@ public class SearchHistoryManager {
             e.printStackTrace();
         }
     }
+    
     // get the search history from file
     public static synchronized List<String> getHistory(Context context)
     {

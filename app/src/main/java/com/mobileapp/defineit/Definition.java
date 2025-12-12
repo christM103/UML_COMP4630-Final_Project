@@ -2,21 +2,18 @@ package com.mobileapp.defineit;
 
 import java.util.List;
 
+// Represents a definition of a word in the API response
 public class Definition {
     private String definition;
     private List<String> synonyms;
     private List<String> antonyms;
-    private String example;
 
+    // gets the definition of the word
     public String getDefinition() { return definition; }
-    public void setDefinition(String value) { this.definition = value; }
 
+    // gets the synonyms of the word
     public List<String> getSynonyms() { return synonyms; }
-    public void setSynonyms(List<String> value) { this.synonyms = value; }
 
+    // gets the antonyms of the word
     public List<String> getAntonyms() { return antonyms; }
-    public void setAntonyms(List<String> value) { this.antonyms = value; }
-
-    public String getExample() { return example; }
-    public void setExample(String value) { this.example = value; }
 }

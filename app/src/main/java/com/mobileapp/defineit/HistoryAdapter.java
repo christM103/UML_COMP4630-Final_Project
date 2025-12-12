@@ -17,6 +17,7 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryV
     private List<String> history = new ArrayList<>();
     private final OnHistoryClickListener listener;
 
+    // Interface for handling history click events
     public interface OnHistoryClickListener {
         void onSearchClick(String word);
         void onDeleteClick(String word);
@@ -41,6 +42,7 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryV
 
         holder.wordText.setText(currentWord);
 
+        // Set click listeners for search and delete buttons
         holder.searchButton.setOnClickListener(v -> {
             if (listener != null) {
                 // Pass the String word
@@ -48,6 +50,7 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryV
             }
         });
 
+        // Set click listener for delete button
         holder.deleteButton.setOnClickListener(v -> {
             if (listener != null) {
                 // Pass the String word
@@ -56,16 +59,20 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryV
         });
     }
 
+    // returns the size of history
     @Override
     public int getItemCount() {
         return history.size();
     }
 
+    // Updates the list of history
     public void setHistory(List<String> words) {
         this.history = words;
         notifyDataSetChanged();
     }
 
+    // updates the view holder with the new data from the database
+    // along with the search and delete buttons
     static class HistoryViewHolder extends RecyclerView.ViewHolder {
         private final TextView wordText;
         private final ImageButton searchButton;

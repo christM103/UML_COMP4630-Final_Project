@@ -28,11 +28,13 @@ public class WordAdapter {
         return null;
     }
 
+    // Adapts the WordResult(from the API) to a WordDisplay
     public static WordDisplay adaptToWordDisplay(WordResult result) {
         if (result == null || result.getMeanings() == null) {
             return null;
         }
 
+        // Get the word and phonetic text
         String word = result.getWord();
         String phonetic = findPhoneticText(result.getPhonetics());
 
@@ -85,14 +87,16 @@ public class WordAdapter {
             }
         }
 
-        // Build the Final Strings from the Unique Sets
+        // Build the Final Strings from the Unique synonyms
         for (String s : uniqueSynonyms) {
             synonyms.append("- ").append(s).append("\n");
         }
 
+        // Build the Final Strings from the Unique antonyms
         for (String a : uniqueAntonyms) {
             antonyms.append("- ").append(a).append("\n");
         }
+
         return new WordDisplay(
                 result.getWord(),
                 definition.toString().trim(),
@@ -103,6 +107,7 @@ public class WordAdapter {
         );
     }
 
+    // Adapts the Word(from the database) to a WordDisplay
     public static WordDisplay adaptToWordDisplay(Word word) {
         return new WordDisplay(
                 word.getWord(),

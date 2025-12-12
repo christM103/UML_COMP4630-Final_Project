@@ -36,6 +36,7 @@ public class SearchHistoryFragment extends Fragment {
 
         // 2. Initialize Adapter and Click Listener
         adapter = new HistoryAdapter(new HistoryAdapter.OnHistoryClickListener() {
+            // When search is clicked navigates to word detail and passes word
             @Override
             public void onSearchClick(String word) {
                 // Action: Navigate to WordDetailFragment
@@ -51,6 +52,7 @@ public class SearchHistoryFragment extends Fragment {
                 navController.navigate(R.id.wordDetailFragment, bundle);
             }
 
+            // removes history item when delete button is clicked
             @Override
             public void onDeleteClick(String word) {
                 // Action: Delete a single item from the history file
@@ -74,12 +76,14 @@ public class SearchHistoryFragment extends Fragment {
         return binding.getRoot();
     }
 
+    // Refresh the history list when the fragment is resumed
     @Override
     public void onResume() {
         super.onResume();
         refreshHistory();
     }
 
+    // Refresh the history list and update the UI
     private void refreshHistory() {
         // Load data directly from the utility class
         historyList = SearchHistoryManager.getHistory(requireContext());
@@ -90,6 +94,7 @@ public class SearchHistoryFragment extends Fragment {
         updateEmptyState();
     }
 
+    // if history is empty show empty state, else show history
     private void updateEmptyState() {
         if (historyList.isEmpty()) {
             binding.emptyHistoryText.setVisibility(View.VISIBLE);

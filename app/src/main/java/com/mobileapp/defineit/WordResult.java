@@ -6,15 +6,12 @@ public class WordResult {
     private Meaning[] meanings;
     private String[] sourceUrls;
 
+    // gets Word
     public String getWord() { return word; }
-    public void setWord(String value) { this.word = value; }
 
+    // gets all possible phonetic texts
     public Phonetic[] getPhonetics() { return phonetics; }
-    public void setPhonetics(Phonetic[] value) { this.phonetics = value; }
 
+    // gets all possible meanings
     public Meaning[] getMeanings() { return meanings; }
-    public void setMeanings(Meaning[] value) { this.meanings = value; }
-
-    public String[] getSourceUrls() { return sourceUrls; }
-    public void setSourceUrls(String[] value) { this.sourceUrls = value; }
 }

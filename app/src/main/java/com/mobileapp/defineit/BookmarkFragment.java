@@ -29,21 +29,20 @@ public class BookmarkFragment extends Fragment {
 
         bookmarkViewModel = new ViewModelProvider(requireActivity()).get(BookmarkViewModel.class);
 
+        // creates an adapter for the RecyclerView
         binding.bookmarksRecyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         adapter = new BookmarkAdapter(new BookmarkAdapter.OnBookmarkClickListener() {
+            // when search button is clicked, navigate to WordDetailFragment
             @Override
             public void onSearchClick(Word word) {
                 Bundle bundle = new Bundle();
                 bundle.putString("word", word.getWord());
                 NavController navController = Navigation.findNavController(binding.getRoot());
-
-                // Pop the current fragment from the back stack
                 navController.popBackStack();
-
-                // Navigate to WordDetailFragment
                 navController.navigate(R.id.wordDetailFragment, bundle);
             }
 
+            // when delete button is clicked, delete the bookmark
             @Override
             public void onDeleteClick(Word word) {
                 bookmarkViewModel.deleteByWord(word.getWord());
@@ -51,17 +50,19 @@ public class BookmarkFragment extends Fragment {
         });
         binding.bookmarksRecyclerView.setAdapter(adapter);
 
+        // observe the list of bookmarked words
         bookmarkViewModel.getAllBookmarkedWords().observe(getViewLifecycleOwner(), words -> {
             if (words != null) {
                 adapter.setBookmarks(words);
             }
-
             updateEmptyState(words);
         });
 
         return binding.getRoot();
     }
 
+    // update the empty state based on the list of bookmarked words
+    // if the list is empty, show the empty state message
     private void updateEmptyState(List<Word> bookmarks) {
         if (bookmarks == null || bookmarks.isEmpty()) {
             binding.emptyBookmarkText.setVisibility(View.VISIBLE);

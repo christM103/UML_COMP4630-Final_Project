@@ -53,9 +53,12 @@ public class WordDetailFragment extends Fragment {
         // Observe the result from the ViewModel
         viewModel.getWordResult().observe(getViewLifecycleOwner(), result -> {
             if (result != null) {
-                if (result.getWord() != null) {
+                // Add to history
+                if (currentSearchedWord != null) {
                     SearchHistoryManager.addWord(requireContext(), currentSearchedWord);
                 }
+
+                // Adapt the result to a WordDisplay and update the UI
                 displayModel = WordAdapter.adaptToWordDisplay(result);
                 updateUI(displayModel);
 
@@ -66,6 +69,7 @@ public class WordDetailFragment extends Fragment {
                 // Check if this word is bookmarked
                 checkBookmarkStatus(displayModel.getWord());
             } else {
+                // check if the word is in the bookmark database
                 if (currentSearchedWord != null) {
                     checkOfflineBookmark(currentSearchedWord);
                 } else {
@@ -111,6 +115,8 @@ public class WordDetailFragment extends Fragment {
                 model.getSynonymsString(),
                 model.getAntonymsString()
             );
+
+            // Add bookmark to database
             bookmarkViewModel.insert(bookmarkWord);
 
             binding.bookmarkButton.setImageResource(R.drawable.star_on);
@@ -136,9 +142,11 @@ public class WordDetailFragment extends Fragment {
         });
     }
 
+    // Check if the word is in the bookmark database
     private void checkOfflineBookmark(String word) {
         bookmarkViewModel.getWord(word).observe(getViewLifecycleOwner(), bookmarkedWord -> {
             if (bookmarkedWord != null) {
+                // Display saved offline data
                 displayModel = WordAdapter.adaptToWordDisplay(bookmarkedWord);
                 updateUI(displayModel);
                 binding.searchEditText.setError(null);
@@ -216,6 +224,7 @@ public class WordDetailFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
+        // Release the MediaPlayer when the fragment is paused
         if (mp != null) {
             mp.stop();
             mp.release();
@@ -226,6 +235,7 @@ public class WordDetailFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        // Release the MediaPlayer when the fragment is destroyed
         if (mp != null) {
             mp.release();
             mp = null;
