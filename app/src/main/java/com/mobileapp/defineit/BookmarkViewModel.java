@@ -18,18 +18,22 @@ public class BookmarkViewModel extends AndroidViewModel {
         allBookmarkedWords = repository.getAllBookmarkedWords();
     }
 
+    // Gets all the bookmarked words
     public LiveData<List<Word>> getAllBookmarkedWords() {
         return allBookmarkedWords;
     }
 
+    // Gets a specific word by its name
     public LiveData<Word> getWord(String word) {
         return repository.getWord(word);
     }
 
+    // Inserts word into the database
     public void insert(Word word) {
         repository.insert(word);
     }
 
+    // Deletes word from the database
     public void deleteByWord(String word) {
         repository.deleteByWord(word);
     }
