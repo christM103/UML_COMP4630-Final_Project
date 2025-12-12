@@ -1,0 +1,70 @@
+<resources>
+    <string name="app_name">DefineIt</string>
+    <!--  menu Strings  -->
+    <string name="search_menu">Search</string>
+    <string name="bookmarks_menu">Bookmarks"</string>
+    <string name="history_menu">History</string>
+    <string name="settings_menu">Settings</string>
+    <string name="help_menu">Help</string>
+
+    <!--  Search Bar Strings  -->
+    <string name="search_prompt">Type your word here…</string>
+    <string name="search_button">Search</string>
+
+
+    <!--  Word Detail Screen Strings  -->
+    <string name="word_text">Word</string>
+    <string name="phonetic_spelling">Phonetic Spelling:</string>
+    <string name="play_audio">Play Audio</string>
+    <string name="definition_prompt_text">Definition:</string>
+    <string name="definition_text">Loading definition…</string>
+    <string name="synonyms_prompt_text">Synonyms:</string>
+    <string name="antonyms_prompt_text">Antonyms:</string>
+    <string name="part_of_speech_prompt">Part of Speech:</string>
+    <string name="sentence_example_prompt">Word Example:</string>
+
+    <!--  Search History Strings  -->
+    <string name="searchHistStringPrompt">Previously Searched Words</string>
+    <string name="clear_all">Clear All</string>
+    <string name="no_history">No history available.</string>
+
+<!--  Bookmarks strings  -->
+    <string name="bookmarks_prompt">Bookmarked Words</string>
+    <string name="no_bookmarks">No bookmarks available.</string>
+
+
+    <!--  Navigation Drawer Strings  -->
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+
+    <!--  Settings Strings  -->
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="dark_mode_description">Switch between light and dark themes</string>
+    <string name="settings_font_size">Font Size</string>
+    <string name="font_size_small">Small</string>
+    <string name="font_size_medium">Medium</string>
+    <string name="font_size_large">Large</string>
+    <string name="settings_font_style">Font Style</string>
+    <string name="font_style_one">Sans-Serif (Default)</string>
+    <string name="font_style_two">Serif (Classic)</string>
+
+    <!-- Help String -->
+    <string name="help_text">
+        📚 Definelt Dictionary App\n\n\n
+        Welcome to Definelt, your simple and portable vocabulary explorer!\n
+        🔍 Core Features\n
+        *   Search for a Word: Use the simple search bar on the main screen to quickly look up any word.\n
+        *   View Word Details: After searching, you can view comprehensive information for the word, including:\n
+            *   Definition\n
+            *   Pronunciation\n
+            *   Part of Speech\n
+            *   Synonyms and Antonyms\n
+        *   Bookmark Words: (You can save up to 25 words for long-term access by selecting the bookmark option on the Word Detail Screen. The information for bookmarked words is stored locally for efficient access without needing the API.)\n\n
+        📜 Navigation Menu (Drawer)\n
+        Access the navigation drawer from the main search screen to view the following features:\n
+        *   Search History: View a list of your 10 most recently searched words. Tapping a word will take you back to its definition (requires the app to be online in order to use).\n
+        *   Bookmarked Words: View the list of all words you have saved (up to 25).\n\n
+        ✨ Optional Feature (If Implemented)\n
+        *   Translation Support: If implemented, the app allows searching for words in both English and Spanish. You would also be able to view the translation property within the word detail screen.\n
+    </string>
+</resources>

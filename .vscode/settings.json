@@ -1,0 +1,25 @@
+{
+    "java.home": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.9.10-hotspot",
+    "java.jdt.ls.java.home": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.9.10-hotspot",
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-21",
+            "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.9.10-hotspot"
+        }
+    ],
+    "java.import.gradle.enabled": true,
+    "java.import.gradle.wrapper.enabled": true,
+    // "java.errors.incompleteClasspath.severity": "ignore",
+    "java.project.sourcePaths": [
+        "app/src/main/java",
+        "app/src/main/kotlin",
+        "app/build/generated/source/r/debug",
+        "app/build/generated/source/buildConfig/debug"
+    ],
+    "android-dev-ext.codeCompletionLibraries": [
+        "androidx.activity:activity",
+        "androidx.core:core",
+        "androidx.fragment:fragment",
+        "androidx.navigation:navigation-fragment"
+    ]
+}
