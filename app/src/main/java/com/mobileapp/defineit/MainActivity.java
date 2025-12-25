@@ -1,3 +1,39 @@
+/***********************************************
+ Authors: Miguel Echeverry, Christian Milord, Marvens Luc, Alireza Jahanban
+ Date: 12/25/2025
+ Purpose: The purpose of the program is to assist students (or just anyone looking to learn new words)
+    in learning what a word means, how to pronounce the word, along with synonyms and antonyms to the word.
+ What Learned:
+    Miguel Echeverry - How to pull information from an API and display it in a UI along with TEAMWORK (for word lookup)
+    Christian Milord - How to design sleek and user friendly UIs (UI)
+    Alireza Jahanban - How to design a Database with Room, how to use it, and how to manage it asynchronously (for word bookmarking)
+    Marvens Luc - File I/O on java and how to manage it asychronously (for word history)
+ Sources of Help:
+    - Slides from class
+    - Room - https://developer.android.com/codelabs/android-room-with-a-view#0
+    - RetroFit - https://square.github.io/retrofit/
+ Time Spent (Hours): 50-ish hours (4 - 6 hours per week)
+ ***********************************************/
+
+/*
+Mobile App Development I -- COMP.4630 Honor Statement
+The practice of good ethical behavior is essential for maintaining good order
+in the classroom, providing an enriching learning experience for students,
+and training as a practicing computing professional upon graduation. This
+practice is manifested in the University's Academic Integrity policy.
+Students are expected to strictly avoid academic dishonesty and adhere to the
+Academic Integrity policy as outlined in the course catalog. Violations will
+be dealt with as outlined therein. All programming assignments in this class
+are to be done by the student alone unless otherwise specified. No outside
+help is permitted except the instructor and approved tutors.
+I certify that the work submitted with this assignment is mine and was
+generated in a manner consistent with this document, the course academic
+policy on the course website on Blackboard, and the UMass Lowell academic
+code.
+Date: 12/25/2025
+Names: Miguel Echeverry, Christian Milord, Marvens Luc, Alireza Jahanban
+*/
+
 package com.mobileapp.defineit;
 
 import android.os.Bundle;
